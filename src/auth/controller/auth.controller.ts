@@ -44,8 +44,8 @@ export class AuthController{
     async loginQuery(request:Request,response:Response,next:NextFunction):Promise<void>{
         try{
             const result= await this.authService.loginQuery(request.body.email,request.body.password);
+            console.log("LOgin");
             response.status(200).json({
-
                 message:"Successfully logged in",
                 token:result
             });
